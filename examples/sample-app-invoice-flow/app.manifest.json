@@ -1,0 +1,37 @@
+{
+  "id": "invoice-flow",
+  "version": "1.0.0",
+  "name": "Invoice Flow",
+  "description": "Gestione fatture con approvazione umana: crea, elenca, approva, annulla.",
+  "category": "finance",
+  "icon": "🧾",
+  "permissions_required": ["invoices:write", "invoices:read"],
+  "ui_contributions": [
+    {"slot": "nav_item", "title": "Fatture", "description": "Workspace fatture"},
+    {"slot": "workspace_view", "title": "Fatture", "description": "Crea ed elenca fatture, approva con gate umano."},
+    {"slot": "dashboard_widget", "title": "Fatture in attesa", "description": "Fatture create non ancora approvate."},
+    {"slot": "settings_tab", "title": "Invoice Flow", "description": "Impostazioni fatturazione."}
+  ],
+  "tools": [
+    {"name": "invoice.create", "description": "Crea una fattura in stato draft",
+     "input_schema": {"type": "object", "properties": {
+        "customer": {"type": "string", "minLength": 1},
+        "amount": {"type": "number", "minimum": 0.01}},
+       "required": ["customer", "amount"]},
+     "output_schema": {"type": "object", "properties": {"id": {"type": "string"}, "status": {"type": "string"}}},
+     "side_effects": "write", "requires_approval": false, "idempotency_key_required": true},
+    {"name": "invoice.list", "description": "Elenca le fatture",
+     "input_schema": {"type": "object", "properties": {}},
+     "output_schema": {"type": "object", "properties": {"invoices": {"type": "array"}}},
+     "side_effects": "read", "requires_approval": false, "idempotency_key_required": false},
+    {"name": "invoice.approve", "description": "Approva una fattura (richiede approvazione umana)",
+     "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]},
+     "output_schema": {"type": "object", "properties": {"id": {"type": "string"}, "status": {"type": "string"}}},
+     "side_effects": "destructive", "requires_approval": true, "idempotency_key_required": false},
+    {"name": "invoice.cancel", "description": "Annulla una fattura (compensazione)",
+     "input_schema": {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]},
+     "output_schema": {"type": "object", "properties": {"id": {"type": "string"}, "status": {"type": "string"}}},
+     "side_effects": "write", "requires_approval": false, "idempotency_key_required": false}
+  ],
+  "workflow_hooks": [{"event": "invoice.created", "workflow_id": "invoice-approval"}]
+}

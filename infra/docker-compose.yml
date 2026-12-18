@@ -1,0 +1,23 @@
+# Target production AetherOS. Il vertical slice locale gira SENZA docker:
+#   node apps/gateway/src/server.js
+# Questo compose descrive la topologia distribuita verso cui migrare.
+services:
+  gateway:
+    image: node:24-alpine
+    working_dir: /app
+    volumes: ["../:/app", "aether-data:/data"]
+    command: node apps/gateway/src/server.js
+    environment:
+      PORT: "8787"
+      AETHER_DATA: /data
+      # TODO: DATABASE_URL e NATS_URL quando Store/EventBus diventano esterni
+    ports: ["8787:8787"]
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: aetheros, POSTGRES_USER: aether, POSTGRES_PASSWORD: change-me }
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+  nats:
+    image: nats:2-alpine
+    command: ["-js"]  # JetStream per outbox relay / event bus
+    ports: ["4222:4222"]
+volumes: { aether-data: {}, pg-data: {} }

@@ -1,0 +1,15 @@
+{
+  "id": "invoice-approval",
+  "name": "Approvazione fattura",
+  "version": "1.0.0",
+  "steps": [
+    {"id": "create", "type": "tool", "tool": "invoice.create",
+     "input": {"customer": "{{input.customer}}", "amount": "{{input.amount}}"},
+     "retry": {"max_attempts": 2},
+     "compensate": {"tool": "invoice.cancel", "input": {"id": "{{steps.create.data.id}}"}}},
+    {"id": "human-gate", "type": "approval", "title": "Approvare la fattura creata?"},
+    {"id": "approve", "type": "tool", "tool": "invoice.approve",
+     "input": {"id": "{{steps.create.data.id}}"},
+     "compensate": {"tool": "invoice.cancel", "input": {"id": "{{steps.create.data.id}}"}}}
+  ]
+}

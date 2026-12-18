@@ -1,0 +1,4 @@
+{"name":"aetheros","version":"0.1.0","private":true,"type":"module",
+ "description":"AetherOS — software distribuito modulare, agent-first, per automazione procedurale aziendale",
+ "scripts":{"start":"node apps/gateway/src/server.js","test":"node --test tests/*.test.js","smoke":"node tests/smoke.mjs"},
+ "engines":{"node":">=22"}}

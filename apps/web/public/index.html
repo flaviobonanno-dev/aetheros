@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AetherOS</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">◆ AetherOS</div>
+  <nav id="nav"></nav>
+  <div class="head-actions">
+    <button id="palette-btn" title="Command palette">⌘K</button>
+    <select id="role-key" title="Chiave dev (ruolo)">
+      <option value="aether-admin-dev">admin</option>
+      <option value="aether-operator-dev">operator</option>
+      <option value="aether-agent-dev">agent</option>
+      <option value="aether-viewer-dev">viewer</option>
+    </select>
+  </div>
+</header>
+<main id="view"></main>
+<div id="palette" hidden><input id="palette-input" placeholder="Vai a sezione, tool, app…"><div id="palette-results"></div></div>
+<div id="drawer"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
